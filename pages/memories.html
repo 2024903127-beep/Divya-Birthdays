@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Memories — Diya's Birthday 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,500&family=Syne:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/memories.css">
+</head>
+<body class="page-memories page-enter">
+
+  <div class="noise-overlay"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav class="site-nav scrolled" id="siteNav">
+    <div class="nav-logo"><a href="../index.html">Diya <span>✦</span> 2026</a></div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="memories.html" class="nav-link active">Memories</a>
+      <a href="live.html" class="nav-link">Live</a>
+      <a href="wishes.html" class="nav-link">Wishes</a>
+    </div>
+    <div class="nav-date">30 March 2026</div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="memories-hero">
+    <div class="section-head">
+      <span class="section-eyebrow">📸 Our journey together</span>
+      <h1 class="section-title">Every <em>Memory</em> We Made</h1>
+      <p class="section-sub">Twelve moments. Twelve stories. All ours.</p>
+      <div class="memories-count">
+        <span id="currentMemoryNum">1</span> of <span>12</span> memories
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER -->
+  <main class="story-container">
+
+    <!-- Progress track -->
+    <div class="progress-track" id="progressTrack"></div>
+
+    <!-- ========================
+         STORY CARDS
+         ========================
+         TO ADD YOUR PHOTOS:
+         Replace each <div class="card-media-placeholder"> block with:
+           <img src="YOUR_GOOGLE_DRIVE_DIRECT_LINK" alt="Memory description">
+         
+         To get a direct Google Drive link:
+           1. Upload photo to Google Drive
+           2. Right-click → "Get link" → "Anyone with the link"
+           3. Change the URL from:
+              https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+           To:
+              https://drive.google.com/uc?export=view&id=FILE_ID
+         
+         For videos, use:
+           <video src="YOUR_URL" controls></video>
+         ======================== -->
+
+    <!-- CARD 1 -->
+    <div class="story-card active" data-index="0" data-type="photo">
+      <div class="card-media">
+        <!-- REPLACE: <img src="https://drive.google.com/uc?export=view&id=YOUR_FILE_ID_1" alt="Memory 1"> -->
+        <div class="card-media-placeholder">
+          <div class="placeholder-icon">📸</div>
+          <div class="placeholder-hint">
+            Replace this with your photo
+            <code>photos/photo1.jpg</code>
+          </div>
+        </div>
+        <div class="media-overlay"></div>
+        <div class="media-type-badge">Photo</div>
+      </div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 01 · 2026</div>
+        <h2 class="card-title">Where it all started ✨</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">
+          This is where you write the story behind this photo.
+          Something like: <em>"Remember this day? We had absolutely no plan
+          and somehow ended up having the best time."</em> Make it real,
+          make it yours — Diya will feel every word.
+        </p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()" disabled>← Prev</button>
+          <span class="card-counter" id="counter-0">1 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="story-card" data-index="1" data-type="photo">
+      <div class="card-media">
+        <div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 2<code>photos/photo2.jpg</code></div></div>
+        <div class="media-overlay"></div>
+        <div class="media-type-badge">Photo</div>
+      </div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 02 · 2026</div>
+        <h2 class="card-title">The one we never forget 🎉</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Write your story for photo 2 here. What happened? What made it unforgettable? This is Diya's chance to live it all again.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">2 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 (VIDEO) -->
+    <div class="story-card" data-index="2" data-type="video">
+      <div class="card-media">
+        <!-- REPLACE: <video src="YOUR_VIDEO_LINK" controls></video> -->
+        <div class="card-media-placeholder"><div class="placeholder-icon">🎬</div><div class="placeholder-hint">Video 1<code>videos/video1.mp4</code></div></div>
+        <div class="media-overlay"></div>
+        <div class="media-type-badge video">🎬 Video</div>
+      </div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 03 · 2026</div>
+        <h2 class="card-title">Caught on camera 🎥</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">This one we had to film. Write what was so special about this video. Why did you hit record? What does hearing this again feel like?</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">3 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="story-card" data-index="3" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 4<code>photos/photo4.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 04 · 2026</div>
+        <h2 class="card-title">Just vibing 🎵</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 4. Make it personal, make it warm.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">4 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="story-card" data-index="4" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 5<code>photos/photo5.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 05 · 2026</div>
+        <h2 class="card-title">The golden hour ☀️</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 5. You could write about the light, the mood, the exact feeling of that moment.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">5 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="story-card" data-index="5" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 6<code>photos/photo6.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 06 · 2026</div>
+        <h2 class="card-title">Laughing at nothing 😂</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 6. Those laughing-for-no-reason moments are the best ones.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">6 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="story-card" data-index="6" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 7<code>photos/photo7.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 07 · 2026</div>
+        <h2 class="card-title">Our favourite spot 🌙</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 7.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">7 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="story-card" data-index="7" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 8<code>photos/photo8.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 08 · 2026</div>
+        <h2 class="card-title">Good food, great company 🍕</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 8.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">8 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 9 (VIDEO) -->
+    <div class="story-card" data-index="8" data-type="video">
+      <div class="card-media">
+        <div class="card-media-placeholder"><div class="placeholder-icon">🎬</div><div class="placeholder-hint">Video 2<code>videos/video2.mp4</code></div></div>
+        <div class="media-overlay"></div>
+        <div class="media-type-badge video">🎬 Video</div>
+      </div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 09 · 2026</div>
+        <h2 class="card-title">We had to film this 🎥</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for video 2. What was so priceless that someone reached for their phone?</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">9 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 10 -->
+    <div class="story-card" data-index="9" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 10<code>photos/photo10.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 10 · 2026</div>
+        <h2 class="card-title">Adventures at random 🗺️</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 10.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">10 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 11 -->
+    <div class="story-card" data-index="10" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">📸</div><div class="placeholder-hint">Photo 11<code>photos/photo11.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 11 · 2026</div>
+        <h2 class="card-title">One for the books 📖</h2>
+        <div class="card-date">add the date here</div>
+        <p class="card-story">Your story for photo 11.</p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">11 / 12</span>
+          <button class="story-nav-btn next" onclick="nextStory()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 12 — LAST -->
+    <div class="story-card" data-index="11" data-type="photo">
+      <div class="card-media"><div class="card-media-placeholder"><div class="placeholder-icon">💖</div><div class="placeholder-hint">Photo 12 — the best one<code>photos/photo12.jpg</code></div></div><div class="media-overlay"></div><div class="media-type-badge">Photo</div></div>
+      <div class="card-content">
+        <div class="card-memory-num">Memory 12 · 2026</div>
+        <h2 class="card-title">And this is just the beginning 🌟</h2>
+        <div class="card-date">now & always</div>
+        <p class="card-story">
+          Here's to every single memory we've built together and every one
+          still ahead. You make every moment better just by being in it,
+          <em>Diya</em>. We love you endlessly. 💖
+        </p>
+        <div class="card-controls">
+          <button class="story-nav-btn prev" onclick="prevStory()">← Prev</button>
+          <span class="card-counter">12 / 12</span>
+          <button class="story-nav-btn next final" onclick="goToEnd()">
+            That's a wrap 🎉
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- END CARD -->
+    <div class="story-end-card" id="storyEndCard">
+      <div class="end-icon">🌸</div>
+      <h2 class="end-title">12 memories and counting…</h2>
+      <p class="end-text">
+        Every photo, every video — each one a tiny piece of the beautiful
+        story we're writing together. Happy Birthday, <em>Diya</em>.
+        May every year bring even better memories to fill this page. 💖
+      </p>
+      <div class="end-actions">
+        <a href="live.html" class="btn btn--primary">Add Live Memories →</a>
+        <button class="btn btn--ghost" onclick="restartStories()">↩ Relive them all</button>
+      </div>
+    </div>
+
+    <!-- THUMBNAIL STRIP -->
+    <div class="thumb-strip" id="thumbStrip"></div>
+
+  </main>
+
+  <script src="../js/cursor.js"></script>
+  <script src="../js/memories.js"></script>
+</body>
+</html>

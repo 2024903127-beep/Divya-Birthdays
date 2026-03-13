@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Diya 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,500&family=Syne:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="page-landing">
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="noise-overlay"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav class="site-nav" id="siteNav">
+    <div class="nav-logo">Diya <span>✦</span> 2026</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="pages/memories.html" class="nav-link">Memories</a>
+      <a href="pages/live.html" class="nav-link">Live</a>
+      <a href="pages/wishes.html" class="nav-link">Wishes</a>
+    </div>
+    <div class="nav-date">30 March 2026</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-glow glow-1"></div>
+    <div class="hero-bg-glow glow-2"></div>
+    <div class="hero-bg-glow glow-3"></div>
+
+    <!-- Floating photos orbiting the center -->
+    <div class="orbit-ring orbit-ring--outer" id="orbitOuter">
+      <div class="float-card float-card--1" style="--delay:0s">
+        <!-- Replace src with actual photo -->
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=80" alt="Memory" class="float-img" data-placeholder="photo1.jpg">
+        <div class="float-shimmer"></div>
+      </div>
+      <div class="float-card float-card--2" style="--delay:-2.5s">
+        <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=200&q=80" alt="Memory" class="float-img" data-placeholder="photo2.jpg">
+        <div class="float-shimmer"></div>
+      </div>
+      <div class="float-card float-card--3" style="--delay:-5s">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=200&q=80" alt="Memory" class="float-img" data-placeholder="photo3.jpg">
+        <div class="float-shimmer"></div>
+      </div>
+      <div class="float-card float-card--4" style="--delay:-7.5s">
+        <img src="https://images.unsplash.com/photo-1492681290082-e932832941e6?w=200&q=80" alt="Memory" class="float-img" data-placeholder="photo4.jpg">
+        <div class="float-shimmer"></div>
+      </div>
+    </div>
+
+    <!-- Hero text -->
+    <div class="hero-center">
+      <div class="hero-pill" data-animate="fadeUp" data-delay="0">
+        <span class="pill-dot"></span> 30 March 2026 <span class="pill-dot"></span>
+      </div>
+
+      <h1 class="hero-name" data-animate="fadeUp" data-delay="200">
+        <span class="name-line">Happy</span>
+        <span class="name-line name-line--script">Birthday</span>
+        <span class="name-line name-line--big">Diya</span>
+      </h1>
+
+      <p class="hero-tagline" data-animate="fadeUp" data-delay="400">
+        A year older, a thousand times more loved.
+      </p>
+
+      <!-- THE SURPRISE BOX -->
+      <div class="surprise-zone" data-animate="fadeUp" data-delay="600">
+        <div class="surprise-box" id="surpriseBox" role="button" tabindex="0" aria-label="Open your surprise">
+          <div class="box-scene">
+            <div class="box-lid" id="boxLid">
+              <div class="box-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+            </div>
+            <div class="box-body">
+              <div class="box-ribbon-v"></div>
+              <div class="box-shine"></div>
+              <span class="box-icon">🎁</span>
+            </div>
+            <div class="box-shadow"></div>
+          </div>
+          <div class="box-sparkles">
+            <span class="sp sp-1">✦</span>
+            <span class="sp sp-2">✦</span>
+            <span class="sp sp-3">✦</span>
+            <span class="sp sp-4">★</span>
+            <span class="sp sp-5">✦</span>
+          </div>
+        </div>
+        <p class="surprise-hint">tap the gift box</p>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- TEASER STRIP -->
+  <section class="teaser-strip">
+    <div class="teaser-track">
+      <span>12 Memories</span><span class="sep">✦</span>
+      <span>Your Story</span><span class="sep">✦</span>
+      <span>Live Uploads</span><span class="sep">✦</span>
+      <span>Birthday Wishes</span><span class="sep">✦</span>
+      <span>12 Memories</span><span class="sep">✦</span>
+      <span>Your Story</span><span class="sep">✦</span>
+      <span>Live Uploads</span><span class="sep">✦</span>
+      <span>Birthday Wishes</span><span class="sep">✦</span>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN / EXPLORE CTA -->
+  <section class="explore-cta">
+    <div class="cta-grid">
+      <a href="pages/memories.html" class="cta-card cta-card--memories">
+        <div class="cta-icon">📸</div>
+        <h3>Our Memories</h3>
+        <p>12 stories, told with love</p>
+        <div class="cta-arrow">→</div>
+      </a>
+      <a href="pages/live.html" class="cta-card cta-card--live">
+        <div class="cta-icon">⚡</div>
+        <h3>Live Memories</h3>
+        <p>Upload moments from today</p>
+        <div class="cta-arrow">→</div>
+      </a>
+      <a href="pages/wishes.html" class="cta-card cta-card--wishes">
+        <div class="cta-icon">🌸</div>
+        <h3>Birthday Wishes</h3>
+        <p>Words from the heart</p>
+        <div class="cta-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SURPRISE MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="surprise-modal" id="surpriseModal" role="dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-petals">
+        <span>🌸</span><span>✨</span><span>🌺</span><span>💫</span><span>🌸</span>
+      </div>
+      <div class="modal-emoji-big">🎉</div>
+      <h2 class="modal-title">
+        Surprise,<br><em>Diya!</em>
+      </h2>
+      <p class="modal-body">
+        We've been planning this for weeks — just for you. 💖<br><br>
+        Inside this little website lives every memory we've made together,
+        every laugh, every ridiculous moment, and every bit of love
+        we have for you. Happy Birthday to the most wonderful person
+        we know, <strong>Diya</strong>. You deserve the absolute world. 🌸
+      </p>
+      <div class="modal-actions">
+        <a href="pages/memories.html" class="btn btn--primary">Explore Memories →</a>
+        <button class="btn btn--ghost" id="stayBtn">Stay here a moment</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="js/cursor.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/confetti.js"></script>
+</body>
+</html>

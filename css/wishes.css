@@ -1,0 +1,253 @@
+/* =============================================
+   WISHES.CSS — Final Birthday Wishes Page
+   ============================================= */
+
+.page-wishes {
+  background: radial-gradient(ellipse 100% 80% at 50% 0%, #1a0635 0%, var(--c-bg) 60%);
+  min-height: 100vh;
+  padding-top: 5rem;
+  overflow: hidden;
+}
+
+/* ---- AURORA BG ---- */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.aurora-band {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50vh;
+  filter: blur(80px);
+  opacity: 0.12;
+  mix-blend-mode: screen;
+}
+.aurora-band--1 {
+  top: 10%;
+  background: linear-gradient(90deg, transparent, var(--c-rose), var(--c-lavender), transparent);
+  animation: auroraSway 12s ease-in-out infinite;
+}
+.aurora-band--2 {
+  top: 30%;
+  background: linear-gradient(90deg, transparent, var(--c-lavender), var(--c-teal), transparent);
+  animation: auroraSway 16s ease-in-out infinite reverse;
+}
+.aurora-band--3 {
+  top: 50%;
+  background: linear-gradient(90deg, transparent, var(--c-teal), var(--c-gold), transparent);
+  animation: auroraSway 14s ease-in-out 3s infinite;
+}
+@keyframes auroraSway {
+  0%, 100% { transform: translateX(-15%) scaleY(1); }
+  50%       { transform: translateX(15%) scaleY(1.2); }
+}
+
+/* ---- WISHES HERO ---- */
+.wishes-hero {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-xl) var(--space-md) var(--space-md);
+  text-align: center;
+}
+
+.wishes-year-stamp {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(6rem, 20vw, 14rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,95,160,0.15);
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.wishes-main-card {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.wishes-flower {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 1.5rem;
+  animation: flowerSpin 8s linear infinite;
+}
+@keyframes flowerSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.wishes-headline {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 1.05;
+  background: var(--g-aurora);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(255,95,160,0.3));
+  margin-bottom: 0.5rem;
+}
+.wishes-subline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--c-text-secondary);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 4rem;
+}
+
+/* ---- WISH VERSES ---- */
+.wishes-verses {
+  max-width: 680px;
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--space-md);
+  position: relative;
+  z-index: 2;
+}
+.verse {
+  padding: 2.5rem 2rem;
+  border-left: 2px solid transparent;
+  margin-bottom: 2rem;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: rgba(255,255,255,0.02);
+  position: relative;
+  transition: border-color var(--t-base), background var(--t-base);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), border-color var(--t-base);
+}
+.verse.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.verse:hover { background: rgba(255,255,255,0.04); }
+.verse--rose  { border-color: var(--c-rose); }
+.verse--gold  { border-color: var(--c-gold); }
+.verse--teal  { border-color: var(--c-teal); }
+.verse--lavender { border-color: var(--c-lavender); }
+
+.verse-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+.verse-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 1.9;
+  color: var(--c-text-secondary);
+}
+.verse-text strong { color: var(--c-peach); font-style: normal; font-weight: 600; }
+
+/* ---- FROM SECTION ---- */
+.from-section {
+  max-width: 680px;
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--space-md);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.from-divider {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  color: var(--c-text-muted);
+  font-size: 0.7rem;
+}
+.from-divider::before,
+.from-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-border);
+}
+
+.from-card {
+  padding: 2.5rem 2rem;
+  background: linear-gradient(135deg, rgba(255,95,160,0.06), rgba(180,143,239,0.06));
+  border: 1px solid var(--c-border-glow);
+  border-radius: var(--r-xl);
+  position: relative;
+  overflow: hidden;
+}
+.from-card::before {
+  content: '♥';
+  position: absolute;
+  font-size: 12rem;
+  color: rgba(255,95,160,0.04);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.from-label {
+  font-family: 'Syne', sans-serif;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin-bottom: 1rem;
+}
+.from-names {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  background: var(--g-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.from-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--c-text-secondary);
+  font-size: var(--fs-lg);
+}
+
+/* ---- HEART ANIMATION ---- */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 1.2rem;
+  animation: heartRise linear infinite;
+  opacity: 0;
+}
+@keyframes heartRise {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ---- CTA END ---- */
+.wishes-cta {
+  text-align: center;
+  padding: 0 var(--space-md) var(--space-xl);
+  position: relative;
+  z-index: 2;
+}
+.wishes-cta .section-eyebrow { margin-bottom: 1.5rem; }
+.wishes-nav-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 1.5rem;
+}

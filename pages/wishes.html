@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Wishes — Diya 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,500&family=Syne:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/wishes.css">
+</head>
+<body class="page-wishes page-enter">
+
+  <div class="noise-overlay"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- AURORA -->
+  <div class="aurora-bg">
+    <div class="aurora-band aurora-band--1"></div>
+    <div class="aurora-band aurora-band--2"></div>
+    <div class="aurora-band aurora-band--3"></div>
+  </div>
+
+  <!-- FLOATING HEARTS -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- NAV -->
+  <nav class="site-nav scrolled" id="siteNav">
+    <div class="nav-logo"><a href="../index.html">Diya <span>✦</span> 2026</a></div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="memories.html" class="nav-link">Memories</a>
+      <a href="live.html" class="nav-link">Live</a>
+      <a href="wishes.html" class="nav-link active">Wishes</a>
+    </div>
+    <div class="nav-date">30 March 2026</div>
+  </nav>
+
+  <!-- WISHES HERO -->
+  <section class="wishes-hero">
+    <div class="wishes-year-stamp" aria-hidden="true">2026</div>
+    <div class="wishes-main-card">
+      <span class="wishes-flower">🌸</span>
+      <h1 class="wishes-headline">
+        Happy<br>Birthday<br>Diya
+      </h1>
+      <p class="wishes-subline">30 March 2026 · A day made for you</p>
+    </div>
+  </section>
+
+  <!-- WISH VERSES -->
+  <div class="wishes-verses">
+
+    <div class="verse verse--rose" data-verse>
+      <span class="verse-icon">✨</span>
+      <p class="verse-text">
+        May this year be everything you've been quietly hoping for —
+        filled with mornings that feel like possibilities and evenings
+        that feel like warmth. You deserve a year as
+        <strong>extraordinary</strong> as you are.
+      </p>
+    </div>
+
+    <div class="verse verse--gold" data-verse>
+      <span class="verse-icon">🌟</span>
+      <p class="verse-text">
+        May every dream you've been too afraid to say out loud find its way
+        to you this year. You've always been the kind of person who
+        deserves the <strong>absolute best</strong> — and we hope life agrees.
+      </p>
+    </div>
+
+    <div class="verse verse--teal" data-verse>
+      <span class="verse-icon">💫</span>
+      <p class="verse-text">
+        May you always have <strong>people who make you laugh</strong>
+        until your stomach hurts, music that sounds like everything you feel,
+        and memories worth keeping. (We're working on the last part. 📸)
+      </p>
+    </div>
+
+    <div class="verse verse--lavender" data-verse>
+      <span class="verse-icon">🌺</span>
+      <p class="verse-text">
+        Thank you for being the kind of friend who makes every ordinary Tuesday
+        feel like a celebration. The world is <strong>genuinely better</strong>
+        with you in it, Diya. Don't ever doubt that. 💖
+      </p>
+    </div>
+
+    <div class="verse verse--rose" data-verse>
+      <span class="verse-icon">🎂</span>
+      <p class="verse-text">
+        Here's to another year of <strong>adventures we haven't planned yet,
+        stories we haven't told, and photographs we haven't taken.</strong>
+        The best chapters of your life? Still being written.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- FROM SECTION -->
+  <div class="from-section">
+    <div class="from-divider">with all our love</div>
+    <div class="from-card">
+      <div class="from-label">from your friends who planned all of this 🎁</div>
+      <div class="from-names">
+        Your Name<br>
+        Friend 2's Name<br>
+        Friend 3's Name
+      </div>
+      <!-- ↑ Replace with actual names! -->
+      <p class="from-tagline">
+        Happy Birthday, Diya. Here's to forever. 🥂
+      </p>
+    </div>
+  </div>
+
+  <!-- END CTA -->
+  <div class="wishes-cta">
+    <span class="section-eyebrow">✦ Thank you for being you ✦</span>
+    <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--c-text-secondary); font-size:1.2rem; margin-bottom:0.5rem;">
+      Wanna go back and relive the memories?
+    </p>
+    <div class="wishes-nav-btns">
+      <a href="memories.html" class="btn btn--primary">← Our Memories</a>
+      <a href="live.html" class="btn btn--ghost">Live Uploads</a>
+      <a href="../index.html" class="btn btn--ghost">Home 🌸</a>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="../js/cursor.js"></script>
+  <script src="../js/confetti.js"></script>
+  <script src="../js/wishes.js"></script>
+</body>
+</html>

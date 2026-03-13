@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Memories — Diya's Birthday 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,500&family=Syne:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/live.css">
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="page-live page-enter">
+
+  <div class="noise-overlay"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- NAV -->
+  <nav class="site-nav scrolled" id="siteNav">
+    <div class="nav-logo"><a href="../index.html">Diya <span>✦</span> 2026</a></div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="memories.html" class="nav-link">Memories</a>
+      <a href="live.html" class="nav-link active">Live</a>
+      <a href="wishes.html" class="nav-link">Wishes</a>
+    </div>
+    <div class="nav-date">30 March 2026</div>
+  </nav>
+
+  <!-- LIVE HERO -->
+  <div class="live-hero">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      Live · 30 March 2026
+    </div>
+    <div class="section-head">
+      <span class="section-eyebrow">📱 From your phone, right now</span>
+      <h1 class="section-title">Live <em>Memories</em> of 2026</h1>
+    </div>
+    <p class="live-hint">Scan any frame's QR code — or tap it — to upload your photo or video</p>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="upload-status-bar">
+    <div class="status-pill" id="connectionStatus">
+      <span id="statusDot">●</span>
+      <span id="statusText">Connecting to Supabase…</span>
+    </div>
+    <div class="filled-count">
+      <strong id="filledCount">0</strong> / 7 slots filled
+    </div>
+  </div>
+
+  <!-- SUPABASE CONFIG NOTICE (hidden once configured) -->
+  <div class="config-banner" id="configBanner">
+    <div class="config-card">
+      <div class="config-icon">⚙️</div>
+      <div class="config-text">
+        <h4>Configure Supabase to enable live uploads</h4>
+        <p>
+          Open <code>js/supabase.js</code> and replace
+          <code>YOUR_SUPABASE_PROJECT_URL</code> and
+          <code>YOUR_SUPABASE_ANON_KEY</code> with your real keys.
+          Full setup instructions are in <code>README.md</code>.
+          <br><br>
+          Until then, uploads work locally on this device only (demo mode).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       PHOTOS SECTION (5 slots)
+       ======================== -->
+  <section class="live-section">
+    <div class="live-section-label">🖼️ Photos — 5 slots</div>
+
+    <div class="photos-grid" id="photosGrid">
+
+      <!-- PHOTO SLOT 1 -->
+      <div class="live-cell" id="cell-photo-1" data-slot="photo-1" data-type="photo">
+        <div class="cell-qr-state" onclick="triggerUpload('photo-1')">
+          <div class="qr-frame">
+            <div class="qr-corner qr-corner-tl"></div>
+            <div class="qr-corner qr-corner-tr"></div>
+            <div class="qr-corner qr-corner-bl"></div>
+            <div class="qr-corner qr-corner-br"></div>
+            <div class="qr-scan-line"></div>
+            <div class="qr-inner-grid" id="qr-photo-1"></div>
+          </div>
+          <div class="cell-slot-name">
+            <strong>Photo 1</strong>
+            tap to upload
+          </div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay">
+          <span class="overlay-replace-text">Replace</span>
+        </div>
+        <div class="upload-progress-ring">
+          <svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/>
+            <circle cx="20" cy="20" r="16" fill="none" stroke="#ff5fa0" stroke-width="3"
+              stroke-dasharray="25 76" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- PHOTO SLOT 2 -->
+      <div class="live-cell" id="cell-photo-2" data-slot="photo-2" data-type="photo">
+        <div class="cell-qr-state" onclick="triggerUpload('photo-2')">
+          <div class="qr-frame"><div class="qr-corner qr-corner-tl"></div><div class="qr-corner qr-corner-tr"></div><div class="qr-corner qr-corner-bl"></div><div class="qr-corner qr-corner-br"></div><div class="qr-scan-line"></div><div class="qr-inner-grid" id="qr-photo-2"></div></div>
+          <div class="cell-slot-name"><strong>Photo 2</strong>tap to upload</div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay"><span class="overlay-replace-text">Replace</span></div>
+        <div class="upload-progress-ring"><svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ff5fa0" stroke-width="3" stroke-dasharray="25 76" stroke-linecap="round"/></svg></div>
+      </div>
+
+      <!-- PHOTO SLOT 3 (tall) -->
+      <div class="live-cell" id="cell-photo-3" data-slot="photo-3" data-type="photo">
+        <div class="cell-qr-state" onclick="triggerUpload('photo-3')">
+          <div class="qr-frame"><div class="qr-corner qr-corner-tl"></div><div class="qr-corner qr-corner-tr"></div><div class="qr-corner qr-corner-bl"></div><div class="qr-corner qr-corner-br"></div><div class="qr-scan-line"></div><div class="qr-inner-grid" id="qr-photo-3"></div></div>
+          <div class="cell-slot-name"><strong>Photo 3</strong>tap to upload</div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay"><span class="overlay-replace-text">Replace</span></div>
+        <div class="upload-progress-ring"><svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ff5fa0" stroke-width="3" stroke-dasharray="25 76" stroke-linecap="round"/></svg></div>
+      </div>
+
+      <!-- PHOTO SLOT 4 -->
+      <div class="live-cell" id="cell-photo-4" data-slot="photo-4" data-type="photo">
+        <div class="cell-qr-state" onclick="triggerUpload('photo-4')">
+          <div class="qr-frame"><div class="qr-corner qr-corner-tl"></div><div class="qr-corner qr-corner-tr"></div><div class="qr-corner qr-corner-bl"></div><div class="qr-corner qr-corner-br"></div><div class="qr-scan-line"></div><div class="qr-inner-grid" id="qr-photo-4"></div></div>
+          <div class="cell-slot-name"><strong>Photo 4</strong>tap to upload</div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay"><span class="overlay-replace-text">Replace</span></div>
+        <div class="upload-progress-ring"><svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ff5fa0" stroke-width="3" stroke-dasharray="25 76" stroke-linecap="round"/></svg></div>
+      </div>
+
+      <!-- PHOTO SLOT 5 -->
+      <div class="live-cell" id="cell-photo-5" data-slot="photo-5" data-type="photo">
+        <div class="cell-qr-state" onclick="triggerUpload('photo-5')">
+          <div class="qr-frame"><div class="qr-corner qr-corner-tl"></div><div class="qr-corner qr-corner-tr"></div><div class="qr-corner qr-corner-bl"></div><div class="qr-corner qr-corner-br"></div><div class="qr-scan-line"></div><div class="qr-inner-grid" id="qr-photo-5"></div></div>
+          <div class="cell-slot-name"><strong>Photo 5</strong>tap to upload</div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay"><span class="overlay-replace-text">Replace</span></div>
+        <div class="upload-progress-ring"><svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ff5fa0" stroke-width="3" stroke-dasharray="25 76" stroke-linecap="round"/></svg></div>
+      </div>
+
+    </div><!-- /photos-grid -->
+  </section>
+
+  <!-- ========================
+       VIDEOS SECTION (2 slots)
+       ======================== -->
+  <section class="live-section">
+    <div class="live-section-label">🎬 Videos — 2 slots</div>
+
+    <div class="videos-grid">
+
+      <!-- VIDEO SLOT 1 -->
+      <div class="live-cell" id="cell-video-1" data-slot="video-1" data-type="video">
+        <div class="cell-qr-state" onclick="triggerUpload('video-1')">
+          <div class="qr-frame"><div class="qr-corner qr-corner-tl"></div><div class="qr-corner qr-corner-tr"></div><div class="qr-corner qr-corner-bl"></div><div class="qr-corner qr-corner-br"></div><div class="qr-scan-line"></div><div class="qr-inner-grid" id="qr-video-1"></div></div>
+          <div class="cell-slot-name"><strong>🎬 Video 1</strong>tap to upload</div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay"><span class="overlay-replace-text">Replace</span></div>
+        <div class="upload-progress-ring"><svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="#72efdd" stroke-width="3" stroke-dasharray="25 76" stroke-linecap="round"/></svg></div>
+      </div>
+
+      <!-- VIDEO SLOT 2 -->
+      <div class="live-cell" id="cell-video-2" data-slot="video-2" data-type="video">
+        <div class="cell-qr-state" onclick="triggerUpload('video-2')">
+          <div class="qr-frame"><div class="qr-corner qr-corner-tl"></div><div class="qr-corner qr-corner-tr"></div><div class="qr-corner qr-corner-bl"></div><div class="qr-corner qr-corner-br"></div><div class="qr-scan-line"></div><div class="qr-inner-grid" id="qr-video-2"></div></div>
+          <div class="cell-slot-name"><strong>🎬 Video 2</strong>tap to upload</div>
+          <div class="cell-upload-hint">or scan QR</div>
+        </div>
+        <div class="cell-upload-overlay"><span class="overlay-replace-text">Replace</span></div>
+        <div class="upload-progress-ring"><svg class="ring-svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="#72efdd" stroke-width="3" stroke-dasharray="25 76" stroke-linecap="round"/></svg></div>
+      </div>
+
+    </div><!-- /videos-grid -->
+  </section>
+
+  <!-- SAVE SECTION -->
+  <section class="live-save-section">
+    <p class="save-title">When you're happy with your memories…</p>
+    <button class="btn btn--gold" id="saveBtn" onclick="saveAllMemories()" style="font-size:1.1rem; padding:1.1rem 3rem;">
+      💾 Save the Memories
+    </button>
+    <div class="save-progress-bar">
+      <div class="save-progress-fill" id="saveProgressFill"></div>
+    </div>
+    <p class="save-note" id="saveNote">0 of 7 slots filled</p>
+    <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="wishes.html" class="btn btn--primary">Continue to Wishes →</a>
+      <a href="memories.html" class="btn btn--ghost">← Back to Memories</a>
+    </div>
+  </section>
+
+  <script src="../js/cursor.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/confetti.js"></script>
+  <script src="../js/live.js"></script>
+</body>
+</html>

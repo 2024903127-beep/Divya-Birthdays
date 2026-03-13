@@ -1,0 +1,301 @@
+/* =============================================
+   GLOBAL.CSS — Design System & Shared Styles
+   Diya's Birthday Website 2026
+   ============================================= */
+
+/* ---- FONTS ---- */
+/* Cormorant Garamond: elegant body & display
+   Syne: strong labels & UI
+   Dancing Script: expressive headings */
+
+/* ---- DESIGN TOKENS ---- */
+:root {
+  /* Palette */
+  --c-bg:           #06010f;
+  --c-bg-2:         #0d0220;
+  --c-bg-3:         #120a28;
+  --c-surface:      rgba(255,255,255,0.04);
+  --c-surface-2:    rgba(255,255,255,0.08);
+  --c-border:       rgba(255,255,255,0.08);
+  --c-border-glow:  rgba(255,107,180,0.25);
+
+  /* Brand colors */
+  --c-rose:         #ff5fa0;
+  --c-peach:        #ff9966;
+  --c-gold:         #ffd166;
+  --c-lavender:     #b48fef;
+  --c-teal:         #72efdd;
+  --c-rose-dim:     rgba(255,95,160,0.18);
+  --c-gold-dim:     rgba(255,209,102,0.15);
+
+  /* Text */
+  --c-text-primary:   rgba(255,255,255,0.94);
+  --c-text-secondary: rgba(255,255,255,0.55);
+  --c-text-muted:     rgba(255,255,255,0.28);
+
+  /* Gradients */
+  --g-brand:     linear-gradient(135deg, var(--c-rose), var(--c-lavender));
+  --g-gold:      linear-gradient(135deg, var(--c-gold), var(--c-peach));
+  --g-aurora:    linear-gradient(135deg, #ff5fa0 0%, #b48fef 45%, #72efdd 100%);
+  --g-hero-bg:   radial-gradient(ellipse 80% 60% at 50% 0%, rgba(180,143,239,0.12) 0%, transparent 70%);
+
+  /* Spacing */
+  --space-xs:  0.4rem;
+  --space-sm:  0.8rem;
+  --space-md:  1.6rem;
+  --space-lg:  3.2rem;
+  --space-xl:  6.4rem;
+  --space-2xl: 10rem;
+
+  /* Radii */
+  --r-sm:   8px;
+  --r-md:   16px;
+  --r-lg:   24px;
+  --r-xl:   40px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-rose:  0 0 60px rgba(255,95,160,0.25);
+  --shadow-gold:  0 0 60px rgba(255,209,102,0.2);
+  --shadow-card:  0 20px 60px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.06) inset;
+
+  /* Typography scale */
+  --fs-xs:   0.7rem;
+  --fs-sm:   0.85rem;
+  --fs-base: 1rem;
+  --fs-lg:   1.15rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  3rem;
+  --fs-4xl:  4.5rem;
+  --fs-5xl:  7rem;
+
+  /* Transitions */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast:  0.15s;
+  --t-base:  0.3s;
+  --t-slow:  0.6s;
+}
+
+/* ---- RESET ---- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text-primary);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select, textarea { font-family: inherit; }
+
+/* ---- NOISE TEXTURE ---- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+}
+
+/* ---- CURSOR ---- */
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--c-rose);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform var(--t-fast), background var(--t-base);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(255,95,160,0.6);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s var(--ease-out), width var(--t-base), height var(--t-base), border-color var(--t-base);
+}
+body.cursor-hover .cursor-ring {
+  width: 56px; height: 56px;
+  border-color: var(--c-gold);
+  background: rgba(255,209,102,0.04);
+}
+
+/* ---- NAV ---- */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 2.5rem;
+  transition: background var(--t-slow), backdrop-filter var(--t-slow), padding var(--t-base);
+}
+.site-nav.scrolled {
+  background: rgba(6,1,15,0.85);
+  backdrop-filter: blur(16px);
+  padding: 1rem 2.5rem;
+  border-bottom: 1px solid var(--c-border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: var(--fs-base);
+  letter-spacing: 0.05em;
+  color: var(--c-text-primary);
+}
+.nav-logo span { color: var(--c-rose); }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+.nav-link {
+  font-family: 'Syne', sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+  transition: color var(--t-base);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--c-rose);
+  transform: scaleX(0);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--c-text-primary);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+.nav-date {
+  font-family: 'Syne', sans-serif;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--r-full);
+  font-family: 'Syne', sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform var(--t-base) var(--ease-spring), box-shadow var(--t-base);
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn--primary {
+  background: var(--g-brand);
+  color: white;
+  box-shadow: 0 8px 30px rgba(255,95,160,0.3);
+}
+.btn--primary:hover { box-shadow: 0 14px 50px rgba(255,95,160,0.5); }
+.btn--gold {
+  background: var(--g-gold);
+  color: #1a0a00;
+  box-shadow: 0 8px 30px rgba(255,209,102,0.25);
+}
+.btn--gold:hover { box-shadow: 0 14px 50px rgba(255,209,102,0.45); }
+.btn--ghost {
+  background: var(--c-surface);
+  color: var(--c-text-secondary);
+  border: 1px solid var(--c-border);
+}
+.btn--ghost:hover { background: var(--c-surface-2); color: var(--c-text-primary); }
+
+/* ---- SECTION HEADER ---- */
+.section-head { text-align: center; margin-bottom: var(--space-lg); }
+.section-eyebrow {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--c-peach);
+  margin-bottom: var(--space-sm);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  color: var(--c-text-primary);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--c-rose);
+}
+.section-sub {
+  margin-top: var(--space-sm);
+  color: var(--c-text-secondary);
+  font-size: var(--fs-lg);
+  font-style: italic;
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--c-bg); }
+::-webkit-scrollbar-thumb { background: var(--c-rose-dim); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-rose); }
+
+/* ---- PAGE TRANSITION ---- */
+.page-enter {
+  animation: pageIn 0.6s var(--ease-out) forwards;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- ANIMATE ON SCROLL ---- */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- RESPONSIVE HELPERS ---- */
+@media (max-width: 768px) {
+  .site-nav { padding: 1rem 1.2rem; }
+  .nav-date { display: none; }
+  .nav-links { gap: 1rem; }
+}
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+}
